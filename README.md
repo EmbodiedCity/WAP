@@ -7,6 +7,7 @@
 <p align="center"><b>Rewriting Robot Observations for Robust Policy Execution</b></p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b" alt="arXiv coming soon">
   <a href="https://embodiedcity.github.io/WAP/"><img src="https://img.shields.io/badge/Project-Page-blue" alt="Project page"></a>
   <a href="https://github.com/EmbodiedCity/WAP.code"><img src="https://img.shields.io/badge/Code-GitHub-181717" alt="Code on GitHub"></a>
   <a href="https://huggingface.co/EmbodiedCity/WAP"><img src="https://img.shields.io/badge/Model-Hugging%20Face-ffd21e" alt="Model on Hugging Face"></a>
@@ -33,3 +34,16 @@ python -m http.server 8000
 ```
 
 The site uses static HTML, CSS and JavaScript. Its figures, videos and evaluation data are bundled in `assets/` and `data/`. The GitHub Pages workflow deploys the site when changes are pushed to `main`.
+
+## Citation
+
+```bibtex
+@misc{fang2026worldasprompt,
+  title  = {{World-as-Prompt}: Rewriting Robot Observations for Robust Policy Execution},
+  author = {Fang, Jianjie and Wang, Ziyou and Zheng, Yichun and
+            Wang, Zhaolu and Tang, Rongze and Xu, Jiacheng and
+            Liu, Xvyuan and Gao, Chen and Wu, Wei and
+            Chen, Xinlei and Li, Yong},
+  year   = {2026}
+}
+```
