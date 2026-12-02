@@ -1,14 +1,28 @@
-# Fiction v1
+<p align="center">
+  <img src="https://raw.githubusercontent.com/EmbodiedCity/WAP.code/main/docs/assets/teaser.png" alt="A cloth-folding example shows how WAP rewrites observations under changes in lighting, color, noise and background for a frozen robot policy" width="100%">
+</p>
 
-Fiction v1 uses a robot's current depth views, a clean RGB reference and a scene description to reconstruct the RGB input for a frozen policy. The project page presents the three-camera pipeline, rollout videos and per-task results for the RoboTwin 2.0 evaluation.
+<h1 align="center">World-as-Prompt (WAP)</h1>
 
-[Open the project page](https://embodiedcity.github.io/WAP/)
+<p align="center"><b>Rewriting Robot Observations for Robust Policy Execution</b></p>
+
+<p align="center">
+  <a href="https://embodiedcity.github.io/WAP/"><img src="https://img.shields.io/badge/Project-Page-blue" alt="Project page"></a>
+  <a href="https://github.com/EmbodiedCity/WAP.code"><img src="https://img.shields.io/badge/Code-GitHub-181717" alt="Code on GitHub"></a>
+  <a href="https://huggingface.co/EmbodiedCity/WAP"><img src="https://img.shields.io/badge/Model-Hugging%20Face-ffd21e" alt="Model on Hugging Face"></a>
+  <a href="https://huggingface.co/datasets/EmbodiedCity/WAP"><img src="https://img.shields.io/badge/Dataset-Hugging%20Face-ffd21e" alt="Dataset on Hugging Face"></a>
+</p>
+
+WAP combines a robot’s current depth views with a clean RGB reference and a scene description to reconstruct the observations a frozen policy was trained to act on. The project page shows the three-camera inputs, closed-loop rollout videos and per-task results for the Fiction v1 RoboTwin 2.0 evaluation.
 
 ## Release
 
-- [Model checkpoint](https://huggingface.co/EmbodiedCity/WAP) — Fiction v1 at training step 2,000, with BF16 weights in 16 Safetensors shards.
-- [Training and evaluation data](https://huggingface.co/datasets/EmbodiedCity/WAP) — RoboTwin depth-to-RGB examples with reference frames.
-- [Inference code](https://github.com/EmbodiedCity/WAP.code) — code and instructions for running the released model.
+| Resource | What you can find |
+| --- | --- |
+| [Project page](https://embodiedcity.github.io/WAP/) | Browse rollout videos and compare results by task. |
+| [Inference code](https://github.com/EmbodiedCity/WAP.code) | Render a three-camera observation from the bundled example or your own inputs. |
+| [Model checkpoint](https://huggingface.co/EmbodiedCity/WAP) | Download the step-2,000 BF16 weights, tokenizer and configuration. |
+| [RoboTwin dataset](https://huggingface.co/datasets/EmbodiedCity/WAP) | Load the pretokenized training and held-out examples with six reference pairings per target. |
 
 ## Preview locally
 
