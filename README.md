@@ -14,7 +14,7 @@
   <a href="https://huggingface.co/datasets/EmbodiedCity/WAP"><img src="https://img.shields.io/badge/Dataset-Hugging%20Face-ffd21e" alt="Dataset on Hugging Face"></a>
 </p>
 
-WAP combines a robot’s current depth views with a clean RGB reference and a scene description to reconstruct the observations a frozen policy was trained to act on. The project page shows the three-camera inputs, closed-loop rollout videos and per-task results for the Fiction v1 RoboTwin 2.0 evaluation.
+WAP combines a robot’s current depth views with a clean RGB reference and a scene description to reconstruct the observations a frozen policy was trained to act on. The project page shows closed-loop videos and results on a real robot, RoboTwin2.0 and LIBERO-Plus.
 
 ## Release
 

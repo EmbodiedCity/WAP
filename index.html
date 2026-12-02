@@ -3,181 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Fiction v1: depth-conditioned re-rendering that keeps a frozen robot policy working under visual shift.">
+<meta name="description" content="World-as-Prompt (WAP): rewriting robot observations so frozen VLA and world-action policies keep working under visual shift.">
 <meta name="theme-color" content="#ffffff">
-<title>Fiction v1 — Re-rendering what a robot sees</title>
+<link rel="canonical" href="https://embodiedcity.github.io/WAP/">
+<title>WAP — World-as-Prompt: Rewriting Robot Observations for Robust Policy Execution</title>
 <link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 <script defer src="data/site-data.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="#top"><img src="assets/mark.svg" width="26" height="26" alt="">Fiction <span class="tag">v1</span></a>
+  <div class="header-brand">
+    <a class="brand" href="#">WAP</a>
+    <div class="header-affiliations" role="group" aria-label="Institutions">
+      <img src="assets/branding/tsinghua.webp" width="127" height="128" alt="Tsinghua University" title="Tsinghua University">
+      <img src="assets/branding/manifold-ai.webp" width="147" height="128" alt="Manifold AI" title="Manifold AI">
+    </div>
+  </div>
   <nav aria-label="Main navigation">
-    <a href="#overview">Overview</a><a href="#method">Method</a><a href="#demos">Demos</a><a href="#results">Results</a><a href="#release">Release</a>
+    <a href="#paper">Paper</a><a href="#method">Method</a><a href="#demos">Demos</a><a href="#results">Results</a><a href="#analysis">Analysis</a>
   </nav>
 </header>
 
-<main id="top">
-<section class="hero" aria-label="Fiction v1">
-  <h1>Fiction <span>v1</span></h1>
-  <p class="hero-subtitle">Re-rendering what a robot sees,<br>so a frozen policy keeps working when the scene changes.</p>
-  <p class="hero-kicker">38B · depth in, clean RGB out · RoboTwin 2.0 · π0.5 success 45.96% → <b>61.56%</b> on 50 tasks × 100 episodes</p>
-  <div class="hero-tabs" id="hero-tabs" role="tablist" aria-label="Hero examples"></div>
-  <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="Fiction rollouts">
+<main>
+<section class="hero" id="overview" aria-label="World-as-Prompt">
+  <h1>World-as-Prompt</h1>
+  <p class="hero-subtitle">Rewriting Robot Observations<br>for Robust Policy Execution</p>
+  <div class="hero-tabs" id="hero-tabs" role="tablist" aria-label="Platform"></div>
+  <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="WAP on three platforms">
     <div id="hero-media"></div>
-    <button class="carousel-arrow prev" id="hero-prev" aria-label="Previous example">←</button>
-    <button class="carousel-arrow next" id="hero-next" aria-label="Next example">→</button>
+    <button class="carousel-arrow prev" id="hero-prev" aria-label="Previous platform">←</button>
+    <button class="carousel-arrow next" id="hero-next" aria-label="Next platform">→</button>
   </div>
   <div class="carousel-caption" aria-live="polite">
     <h2 id="hero-label"></h2>
     <p id="hero-description"></p>
-    <div class="legend-strip"><span><b>Top left</b> what the camera sees (shifted scene)</span><span><b>Top right</b> what Fiction renders for the policy</span><span><b>Bottom</b> depth input from all three cameras, and the clean reference</span></div>
   </div>
 </section>
 
-<section class="section bordered reveal" id="overview" aria-label="Overview">
+<section class="paper section reveal" id="paper" aria-label="Paper and authors">
+  <dl class="paper-info">
+    <div>
+      <dt>Authors</dt>
+      <dd>
+        <ul class="authors-list" role="list">
+          <li>Jianjie Fang<sup aria-label="equal contribution">†</sup></li><li>Ziyou Wang<sup aria-label="equal contribution">†</sup></li><li>Yichun Zheng<sup aria-label="equal contribution">†</sup></li><li>Zhaolu Wang</li><li>Rongze Tang</li><li>Jiacheng Xu</li>
+          <li>Xvyuan Liu</li><li>Chen Gao<sup aria-hidden="true">*</sup></li><li>Wei Wu</li><li>Xinlei Chen<sup aria-hidden="true">*</sup></li><li>Yong Li</li>
+        </ul>
+        <span class="resource-detail"><span aria-hidden="true">† </span>contributed equally.</span>
+      </dd>
+    </div>
+    <div>
+      <dt>Corresponding authors<span aria-hidden="true"> *</span></dt>
+      <dd>
+        <div>Chen Gao · <a href="mailto:chgao96@gmail.com">chgao96@gmail.com</a></div>
+        <div>Xinlei Chen · <a href="mailto:chen.xinlei@sz.tsinghua.edu.cn">chen.xinlei@<wbr>sz.tsinghua.edu.cn</a></div>
+      </dd>
+    </div>
+    <div>
+      <dt>Affiliations</dt>
+      <dd>Tsinghua University · Manifold AI</dd>
+    </div>
+    <div>
+      <dt>Paper</dt>
+      <dd><span class="muted">arXiv (coming soon)</span></dd>
+    </div>
+    <div>
+      <dt>Code</dt>
+      <dd><a href="https://github.com/EmbodiedCity/WAP.code" target="_blank" rel="noopener noreferrer">WAP.code ↗</a>
+        <span class="resource-detail">World2World translator inference code</span></dd>
+    </div>
+    <div>
+      <dt>Model</dt>
+      <dd><a href="https://huggingface.co/EmbodiedCity/WAP" target="_blank" rel="noopener noreferrer">EmbodiedCity/WAP ↗</a>
+        <span class="resource-detail">38B World2World translator</span></dd>
+    </div>
+    <div>
+      <dt>Dataset</dt>
+      <dd><a href="https://huggingface.co/datasets/EmbodiedCity/WAP" target="_blank" rel="noopener noreferrer">EmbodiedCity/WAP ↗</a>
+        <span class="resource-detail">State-matched observation pairs: 27,510 RoboTwin and 485,267 LIBERO</span></dd>
+    </div>
+  </dl>
+
+  <figure class="paper-figure" data-figure="assets/figures/overview.webp" data-title="World-as-Prompt overview">
+    <figcaption><b>World-as-Prompt overview.</b> Using cloth folding as an example, the left panel is the out-of-distribution scene: lighting, object color, sensor noise, and background texture. The red path sends this shifted image to an in-domain-trained VLA or WAM and fails. The green path uses a world-to-world translator to rewrite it into an in-domain observation, and the same frozen policy succeeds on that RGB.</figcaption>
+  </figure>
+
   <div class="abstract">
-    <h3>What we did</h3>
-    <p>Robot policies are trained on scenes that look a certain way. Change the table texture, the lighting or add clutter, and a policy that worked before starts to fail, even though the task and the objects are the same. <strong>Fiction v1 sits in front of a frozen policy and repairs its input instead of retraining it.</strong></p>
-    <p>At every policy query, Fiction takes the <strong>depth image</strong> of the current scene from all three cameras, one <strong>clean RGB reference frame</strong> and a short <strong>scene description</strong>, and generates the clean-looking RGB image the policy was trained on. Depth keeps the geometry — where the arms, grippers and objects are — and drops colour, texture and lighting, so the visual shift never reaches the generator. The reference frame tells it what the scene should look like.</p>
-    <p>We fine-tuned the 37.5B-parameter Xiaomi-Robotics-U0 autoregressive model (UNIS with FlashAR decoding) on 217,632 RoboTwin depth → RGB pairs. On the full official RoboTwin 2.0 randomized evaluation — <strong>50 tasks × 100 episodes</strong> — the official π0.5 policy succeeds in <strong>45.96%</strong> of episodes on its own and <strong>61.56%</strong> with Fiction v1 in front of it, without touching the policy weights.</p>
-  </div>
-  <div class="stats" aria-label="Key numbers">
-    <div><strong>37.5<small>B</small></strong><span>parameters</span></div>
-    <div><strong>218k</strong><span>training pairs (depth → RGB)</span></div>
-    <div><strong>5,000</strong><span>closed-loop episodes, 50 tasks</span></div>
-    <div><strong>+15.6<small> pts</small></strong><span>π0.5 success, 45.96% → 61.56%</span></div>
+    <h3>Abstract</h3>
+    <p>Vision-language-action and world-action policies learn useful manipulation from modest in-domain data, yet illumination, sensor noise, object color, and workspace texture turn the same task into an out-of-distribution (OOD) observation. Collecting action-labeled trajectories and retraining policies across visual conditions is time-consuming. Even a policy trained on variations in lighting, texture, and sensor noise may fail when these factors appear in new combinations. Agent or planner wrappers still leave the shifted observation in the control loop. We introduce <strong>World-as-Prompt (WAP)</strong>, an observation-centric paradigm in which an in-domain reference image and structured appearance description serve as a prompt for the visual world the frozen policy expects. We instantiate this idea with a proof-of-concept world-to-world (W2W) translator that conditions on estimated depth of the OOD view, the reference, and the description to rewrite nuisance appearance toward the policy's training manifold without action labels or policy updates. We implement WAP with a pretrained 38B generator and evaluate it on RoboTwin2.0 Clean2Random, on held-out trajectories from LIBERO-Plus configurations used in translator training, and on a real robot folding cloth under unseen visual conditions. In closed-loop trials, WAP improves task success for every VLA and WAM tested with the translator, with gains ranging from 10.3 to 53.3 percentage points. Our error analysis identifies inaccurate depth estimates, distorted gripper–object contact geometry, and incomplete appearance translation as recurring sources of failure. The current translator adds 7–9 seconds per policy query. Because WAP operates on the RGB observations that robot policies already use, a single translator serves different VLA and WAM architectures without policy-specific fine-tuning or additional action-labeled demonstrations. Together, these experiments demonstrate the feasibility of WAP's central idea and highlight observation rewriting as a promising direction for future research on extending learned robot skills to new visual environments.</p>
   </div>
 </section>
 
 <section class="section bordered reveal" id="method" aria-label="Method">
   <div class="section-heading">
-    <h2>Geometry from depth.<br>Appearance from a reference.</h2>
-    <p>Three conditions go in as one token sequence; one clean RGB canvas comes out and goes straight to the unchanged policy.</p>
+    <h2>Rewrite the world,<br>not the policy.</h2>
+    <p>Depth carries the geometry of the current view. An in-domain reference and a six-field appearance description say what the world should look like. The frozen policy only ever sees the rewritten image.</p>
   </div>
-  <figure class="method-figure"><img src="assets/method.svg" alt="Pipeline: a scene description, a clean RGB reference and the current depth from three cameras are tokenized and fed to the 38B UNIS model with FlashAR decoding, which outputs a clean RGB canvas that the frozen π0.5 policy consumes."></figure>
-  <div class="cards3">
-    <div><h3>Why depth</h3><p>Depth from the simulator encodes the physical state — arm pose, gripper, object positions — but not colour, texture or light. Encoding it with a fixed 0–1000&nbsp;mm range (near is white, invalid is black) gives the generator an input that looks the same whether the scene is clean or randomized. Clutter still shows up in depth; the prompt tells the model to drop objects that are not part of the task and fill in the background.</p></div>
-    <div><h3>Why a reference</h3><p>Depth cannot say what colour the table or the objects are. A clean RGB frame from the training set supplies that appearance. During training each trajectory is paired with six references (five from other episodes, one from itself), so the model learns to copy appearance without copying the reference's state.</p></div>
-    <div><h3>One canvas, three cameras</h3><p>The head camera and both wrist cameras are tiled in the policy's native order onto a single 960×240 canvas (a 15×60 token grid). The model sees all views at once, keeps them consistent, and returns a canvas the policy can use directly.</p></div>
+  <div class="stats" aria-label="Key numbers">
+    <div><strong>38B</strong><span>translator, one checkpoint<br>for every policy</span></div>
+    <div><strong>512,777</strong><span>state-matched pairs<br>(27,510 RoboTwin · 485,267 LIBERO)</span></div>
+    <div><strong>3</strong><span>platforms: RoboTwin2.0,<br>LIBERO-Plus, real robot</span></div>
+    <div><strong>+10.3–53.3</strong><span>points for every evaluated<br>VLA and WAM</span></div>
   </div>
-  <p class="note" style="max-width:1000px;margin-top:34px"><b>About the text condition.</b> Besides a fixed instruction block, the prompt contains a structured description of the episode — task objects, workspace, background and lighting — written ahead of time by a vision-language model (Qwen) for each evaluation episode. Task-object descriptions come from the randomized scene; the workspace, background and lighting fields come from the same episode's clean scene. The generator itself never sees the randomized RGB image. <a href="assets/example-prompt.txt">Example prompt</a>.</p>
-  <div class="input-demo" id="input-demo" aria-label="Inputs and output for one query"></div>
+  <figure class="paper-figure" data-figure="assets/figures/framework.webp" data-title="World2World framework">
+    <figcaption><b>World2World framework.</b> Left (training): the structured prompt, reference RGB, and depth condition the generator, which is fine-tuned with a cross-entropy loss on target RGB tokens. Right (inference): depth is estimated from the raw RGB and, with the prompt and a fixed reference, conditions the fine-tuned generator, which decodes N sequential anti-diagonal steps with parallel tokens within each step; a frozen VQ decoder maps the generated tokens to RGB.</figcaption>
+  </figure>
+  <div class="metric-grid">
+    <div><h3>Depth for geometry</h3><p>The OOD image reaches the translator only through its estimated depth (Depth Anything 3): viewpoint, shape, count, pose, visibility and contact. The source RGB is excluded, so target appearance is governed by the reference and text without leaking OOD textures.</p></div>
+    <div><h3>Reference and text for appearance</h3><p>A clean frame from a disjoint in-domain rollout gives colors and rendering; the six-field description — scene, workspace, task objects, irrelevant objects, lighting, background — makes the target explicit and names task-object identity.</p></div>
+    <div><h3>Same tensors for the policy</h3><p>Synchronized views are tiled into one canvas, translated in one request and split back to their original camera keys. Language, proprioception and action handling pass through unchanged; no policy weight is touched.</p></div>
+  </div>
+  <div class="figure-switcher" data-group="data">
+    <div class="tabs" role="tablist" aria-label="Data figures"></div>
+    <div class="switcher-panels">
+      <figure class="switcher-figure" data-tab="Data pipeline" data-figure="assets/figures/annotation_and_review.webp" data-title="Data pipeline and annotation example">
+        <figcaption><b>Data pipeline and annotation example.</b> The pipeline has four parts: (1) dataset construction, (2) annotation, (3) independent review, and (4) quality control. Annotations with confidence below 0.9 are discarded and a retained subset is manually spot-checked.</figcaption>
+      </figure>
+      <figure class="switcher-figure" data-tab="Structured prompt" data-figure="assets/figures/video_annotation_comparison.webp" data-title="Paired appearance inventories">
+        <figcaption><b>Paired appearance inventories.</b> One RoboTwin and one LIBERO target video with their six appearance fields. The fields contain appearance only; positions, poses, contacts and action progress are excluded.</figcaption>
+      </figure>
+      <figure class="switcher-figure" data-tab="Reference ≠ target" data-figure="assets/figures/reference_target_differences.webp" data-title="Reference and target differ in state">
+        <figcaption><b>Reference and target differ in state.</b> Training examples from RoboTwin (top two rows) and LIBERO (bottom three rows). Columns: in-domain reference, OOD input, WAP output, and in-domain target. The reference shows another robot and object state than the target, so it supplies appearance but not geometry.</figcaption>
+      </figure>
+      <figure class="switcher-figure" data-tab="Data sources" data-figure="assets/figures/dataset_sources_diversity.webp" data-title="Dataset sources and diversity">
+        <figcaption><b>Dataset sources and diversity.</b> Ten representative scenes illustrate the object, workspace, and appearance variation in RoboTwin (top) and LIBERO (bottom). LIBERO examples cover all three OOD categories. After screening, 27,510 RoboTwin and 485,267 LIBERO pairs are used for SFT.</figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
-<section class="demos-section" id="demos" aria-label="Demos">
+<section class="cases-section" id="demos" aria-label="Demos">
   <div class="section-heading section">
-    <h2>Explore the rollouts.</h2>
-    <p>Closed-loop episodes from the official RoboTwin 2.0 randomized set where π0.5 on its own <b>failed</b> and π0.5 with Fiction v1 <b>succeeded</b>. Hover a card to play it, click it for every policy query, the depth input and the full rollout.</p>
+    <h2>See it in the loop.</h2>
+    <p>Closed-loop episodes on a real Piper arm, RoboTwin2.0 and LIBERO-Plus. Hover a card to play it; click for every policy query: the OOD view, the depth input (in simulation) and what WAP hands to the frozen policy.</p>
   </div>
   <div id="case-rows"></div>
-</section>
-
-<section class="section bordered reveal" id="compare" aria-label="Before and after">
-  <div class="section-heading">
-    <h2>Drag to compare.</h2>
-    <p>Left of the handle: the randomized scene the cameras see. Right: the frame Fiction rendered from depth for the same moment. All three cameras, as the policy receives them.</p>
+  <div class="section compare-section">
+    <div class="section-heading compact">
+      <h2>Drag to compare.</h2>
+      <p>One policy query each: the camera image on the left of the handle, the WAP output on the right.</p>
+    </div>
+    <div class="compare-grid" id="compare-grid"></div>
   </div>
-  <div class="compare-grid" id="compare-grid"></div>
 </section>
 
-<section class="section bordered reveal" id="results" aria-label="Results">
+<section class="section results bordered reveal" id="results" aria-label="Results">
   <div class="section-heading">
     <h2>Closed-loop results.</h2>
-    <p>Official π0.5 policy for RoboTwin 2.0 (trained on clean scenes), weights frozen. Success is judged by the simulator's own <code>eval_success</code>.</p>
+    <p>Same checkpoint, instruction, reset and seed; only the RGB passed to the policy changes. Every evaluated VLA and WAM gains, without a single policy update.</p>
   </div>
-  <div class="tabs" id="result-tabs" role="tablist">
-    <button class="active" data-subset="overall">All 5,000</button>
-    <button data-subset="rescue">π0.5 alone failed (2,702)</button>
-    <button data-subset="retention">π0.5 alone succeeded (2,298)</button>
+  <div class="tabs seg" id="result-tabs" role="tablist" aria-label="Benchmark">
+    <button class="active" role="tab" data-bench="robotwin">RoboTwin2.0</button>
+    <button role="tab" data-bench="libero">LIBERO-Plus</button>
+    <button role="tab" data-bench="real">Real robot</button>
   </div>
-  <div class="bars" id="result-bars"></div>
-  <p class="note">Official RoboTwin 2.0 set: all 50 tasks × 100 accepted episodes in the randomized setting (background textures, lighting and clutter), independent of past outcomes. Fiction v1 uses a clean reference frame from the training set, matched by task, and a per-episode scene description prepared in advance (see Method). The π0.5-alone column uses the outcomes recorded in the official π0.5 randomized baseline for the same episode seeds; it was not re-run alongside Fiction. Results were measured with the released step-2000 weights.</p>
-
-  <h3 class="subhead">Per task</h3>
-  <p class="subnote">Success rate over 100 episodes for each of the 50 tasks, with and without Fiction.</p>
-  <div class="viz-root">
-    <div class="viz-toolbar">
-      <div class="viz-legend"><span><i style="background:var(--raw)"></i>π0.5 alone</span><span><i style="background:var(--fic)"></i>π0.5 + Fiction v1</span></div>
-      <div><label for="viz-sort">Sort by </label><select id="viz-sort"><option value="gain">gain</option><option value="fic">with Fiction</option><option value="name">task name</option></select> <button id="viz-table-toggle" aria-pressed="false">Show table</button></div>
-    </div>
-    <div class="viz-wrap" id="viz-wrap"><div class="viz-tip" id="viz-tip" role="status"></div></div>
-    <div class="table-scroll viz-table" id="viz-table"></div>
-  </div>
-
-  <h3 class="subhead">Clean-success subset (500 episodes)</h3>
-  <p class="subnote">A harder diagnostic set: 500 episodes over 48 tasks, drawn only from episodes π0.5 solves in the clean scene, so the clean result is 100% by construction and every failure is caused by the visual shift.</p>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th>Policy input</th><th>Reference frame</th><th>Success</th><th>Rescued (π0.5 alone failed, 387)</th><th>Kept (π0.5 alone succeeded, 113)</th></tr></thead>
-      <tbody>
-        <tr><td>Clean scene (upper bound)</td><td>—</td><td>100.0% <small>(500/500)</small></td><td>—</td><td>—</td></tr>
-        <tr><td>Randomized scene, π0.5 alone</td><td>—</td><td>22.6% <small>(113/500)</small></td><td>0</td><td>113</td></tr>
-        <tr class="hl"><td>Fiction v1 from depth</td><td>training set, matched by task</td><td>65.0% <small>(325/500)</small></td><td>61.2% <small>(237/387)</small></td><td>77.9% <small>(88/113)</small></td></tr>
-        <tr><td>Fiction v1 from depth</td><td>same episode, clean first frame</td><td>78.6% <small>(393/500)</small></td><td>78.0% <small>(302/387)</small></td><td>80.5% <small>(91/113)</small></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">The same-episode reference uses the clean version of the episode's own first frame, which would not be available on a real robot; it shows how much a closer reference helps. Fiction v1 runs at about 4.3&nbsp;s per query on two H20 GPUs, with 6–7 queries per episode on this set; the policy executes all 50 actions of each chunk.</p>
+  <div class="chart-panel" id="result-panel"></div>
 </section>
 
-<section class="section bordered reveal" id="limitations" aria-label="Limitations">
+<section class="section bordered reveal" id="ablations" aria-label="Ablations">
   <div class="section-heading">
-    <h2>What v1 does not do yet.</h2>
-    <p>Fiction v1 is a first, narrow release. We show where it falls short.</p>
+    <h2>Every input<br>has a job.</h2>
+    <p>Matched ablations on LIBERO-Plus with a frozen π0 and a frozen Fast-WAM. Every translator is trained for the same number of steps; only its conditioning inputs change.</p>
   </div>
-  <div class="limits">
-    <div><h3>Simulation only</h3><p>v1 is trained and evaluated in RoboTwin 2.0. We have not run it on a real robot; real depth sensors are noisier than simulated depth.</p></div>
-    <div><h3>Not every task improves</h3><p>Success drops on 10 of the 50 tasks. The largest drops are <i>place cans plasticbox</i> (−28 points) and <i>blocks ranking RGB</i> (−27): depth cannot tell the blocks' colours apart, so the output has to guess them from the text and the reference.</p></div>
-    <div><h3>Depth is required</h3><p>The input is a depth image per camera. Scenes without depth cannot use v1 directly.</p></div>
-    <div><h3>Frame by frame</h3><p>Each query is generated independently from depth and the reference, so consecutive frames can flicker or disagree in small details.</p></div>
-    <div><h3>Speed</h3><p>About 4.3&nbsp;s per query for the 38B model. That is fine for chunked policies that execute 50 actions per query, not for high-rate control.</p></div>
+  <div class="tabs seg" id="ablation-tabs" role="tablist" aria-label="Ablation view">
+    <button class="active" role="tab" data-view="inputs">Conditioning inputs</button>
+    <button role="tab" data-view="baselines">Pixel-level baselines</button>
+    <button role="tab" data-view="controls">Additional controls</button>
   </div>
+  <div class="chart-panel" id="ablation-panel"></div>
+</section>
+
+<section class="section findings bordered reveal" id="analysis" aria-label="Analysis">
+  <div class="section-heading">
+    <h2>Where it breaks,<br>and what it costs.</h2>
+    <p>A 38B proof-of-concept: depth quality and contact are the bottlenecks, and each query waits seconds for translation.</p>
+  </div>
+  <figure class="paper-figure" data-figure="assets/figures/error_analysis.webp" data-title="Representative W2W failure cases">
+    <figcaption><b>Representative W2W failure cases.</b> Each case shows the reference, the OOD input, its estimated depth, and the W2W output: (a) contact collapse on LIBERO-Plus, (b) incomplete conversion on RoboTwin2.0, and (c) depth blur on the real robot.</figcaption>
+  </figure>
+  <div class="findings-pair">
+    <div class="chart-card"><h3>What failed translations come from</h3><div id="error-chart"></div></div>
+    <div class="chart-card"><h3>Seconds per translation call</h3><div id="latency-chart"></div></div>
+  </div>
+  <div class="chart-card wide"><h3>Same tasks, fewer actions — but longer episodes</h3><div id="efficiency-chart"></div></div>
   <div id="failure-row"></div>
+  <div class="limits">
+    <div><h3>Visual shifts only</h3><p>WAP targets nuisance visual shifts within a fixed task and embodiment. Task-relevant state changes, and LIBERO-Plus Robot, Language and Layout factors, are outside its scope.</p></div>
+    <div><h3>Not real-time</h3><p>The 38B proof-of-concept adds 7.1–9.0 s per query and raises mean LIBERO π0 episode time from 73.0 to 330.8 s. We make no real-time claim; faster distilled translators are follow-up work.</p></div>
+    <div><h3>Scope of each benchmark</h3><p>LIBERO-Plus adaptation is transductive (translator data come from its task configurations), RoboTwin Randomized couples visual and physical shifts, and the real robot covers one task over 30 OOD trials.</p></div>
+    <div><h3>Hallucinated state is possible</h3><p>Neither depth conditioning nor paired supervision guarantees hallucination-free state. Under LIBERO-Plus Noise, translation turns 51 π0 and 81 Fast-WAM successes into failures. Safety-critical use needs independent sensing and fail-safe control.</p></div>
+  </div>
 </section>
 
-<section class="section bordered reveal" id="release" aria-label="Release">
-  <div class="section-heading">
-    <h2>Release.</h2>
-    <p>Weights, training data and code for Fiction v1.</p>
-  </div>
-  <dl class="info">
-    <div><dt>Model</dt><dd>Fiction-v1-38B-Depth · step 2000 · BF16, 16 safetensors shards <a href="https://huggingface.co/EmbodiedCity/WAP">Model on Hugging Face</a><span class="detail">37.5B parameters, fine-tuned from Xiaomi-Robotics-U0 (UNIS, FlashAR decoding)</span></dd></div>
-    <div><dt>Code</dt><dd><a href="https://github.com/EmbodiedCity/WAP.code">Inference code on GitHub</a></dd></div>
-    <div><dt>Training data</dt><dd>RoboTwin depth → RGB pairs, 8 shards <a href="https://huggingface.co/datasets/EmbodiedCity/WAP">Dataset on Hugging Face</a><span class="detail">217,632 training / 4,692 eval samples: 37,054 target frames, each paired with 6 reference frames (5 from other training episodes, 1 own first frame); conditions: text, clean RGB reference, current depth (<code>depth_selected_u8</code>, fixed 1000&nbsp;mm); target: current clean RGB</span></dd></div>
-    <div><dt>Training</dt><dd>8 GPUs, FSDP, batch 64, learning rate 1e-6, token cross-entropy<span class="detail">Stage 1: 40,852 pairs, one epoch (step 1,073). Stage 2: six-reference set, steps 1,074–2,000.</span></dd></div>
-  </dl>
-  <pre class="bib">@misc{fiction2026v1,
-  title  = {Fiction v1: Depth-Conditioned Re-rendering for Robust Robot Policies},
-  year   = {2026},
-  note   = {Project page and model release}
+<section class="section bordered reveal" id="citation" aria-label="Citation">
+  <div class="section-heading compact"><h2>Citation.</h2></div>
+  <div class="bib-wrap">
+    <button class="copy-bib" id="copy-bib" type="button">Copy</button>
+<pre class="bib" id="bibtex">@misc{fang2026worldasprompt,
+  title  = {World-as-Prompt: Rewriting Robot Observations for Robust Policy Execution},
+  author = {Fang, Jianjie and Wang, Ziyou and Zheng, Yichun and Wang, Zhaolu and Tang, Rongze and
+            Xu, Jiacheng and Liu, Xvyuan and Gao, Chen and Wu, Wei and Chen, Xinlei and Li, Yong},
+  year   = {2026}
 }</pre>
+  </div>
 </section>
 </main>
 
-<footer><a href="#top">Fiction v1</a><a href="#demos">Demos</a><a href="#results">Results</a><a href="#release">Release</a><a href="#top">Back to top ↑</a></footer>
+<footer>
+  <a class="brand" href="#">WAP</a>
+  <a href="#paper">Paper &amp; authors</a>
+  <a href="#demos">Demos</a>
+  <a href="#results">Results</a>
+  <a href="#">Back to top ↑</a>
+</footer>
 
 <dialog id="case-dialog" aria-labelledby="dialog-title">
-  <button class="dialog-close" id="dialog-close" aria-label="Close">×</button>
+  <button class="dialog-close" id="dialog-close" aria-label="Close case details">×</button>
   <div class="dialog-body">
     <div class="dialog-media">
-      <span class="mtitle">Every policy query · shifted scene / depth input / Fiction output</span>
-      <video id="dlg-triptych" controls loop muted playsinline preload="none"></video>
-      <span class="mtitle">Full rollout · head camera, shifted scene</span>
-      <video id="dlg-rollout" controls loop muted playsinline preload="none"></video>
+      <span class="mtitle">Every policy query</span>
+      <video id="dlg-triptych" muted loop playsinline controls></video>
+      <span class="mtitle" id="dlg-rollout-title">Closed-loop rollout (OOD scene)</span>
+      <video id="dlg-rollout" muted loop playsinline controls></video>
     </div>
     <div class="dialog-copy">
+      <span class="eyebrow" id="dlg-eyebrow"></span>
       <h2 id="dialog-title"></h2>
       <p class="instr" id="dlg-instr"></p>
       <div class="outcome" id="dlg-outcome"></div>
-      <span class="mtitle" style="color:var(--ink-3);font-size:13px">Reference frame given to Fiction</span>
-      <img id="dlg-ref" alt="Clean RGB reference frame, three cameras" style="width:100%;border-radius:8px">
+      <p class="note" id="dlg-note"></p>
+      <figure class="dlg-ref" id="dlg-ref-box"><img id="dlg-ref" alt="In-domain reference given to WAP"><figcaption>In-domain reference (all three views)</figcaption></figure>
       <p class="meta" id="dlg-meta"></p>
-      <div class="dialog-nav"><button id="dlg-prev">← Previous</button><button id="dlg-next">Next →</button></div>
+      <div class="dialog-nav"><button id="dlg-prev">← Previous</button><span id="dlg-pos"></span><button id="dlg-next">Next →</button></div>
     </div>
   </div>
 </dialog>
+
+<dialog id="figure-dialog" aria-labelledby="figure-title">
+  <button class="figure-close dialog-close" aria-label="Close figure">×</button>
+  <h2 id="figure-title"></h2>
+  <img id="figure-full" alt="">
+</dialog>
+<!-- 89 closed-loop cases, 3 real-robot runs -->
 </body>
 </html>
