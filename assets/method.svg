@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 420" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa0a8"/></marker>
+    <linearGradient id="depth" x1="0" x2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".55" stop-color="#9b9b9b"/><stop offset="1" stop-color="#2b2b2b"/></linearGradient>
+  </defs>
+  <rect width="1180" height="420" fill="#fff"/>
+  <!-- inputs -->
+  <text x="40" y="38" font-size="13" font-weight="600" fill="#7a7d83" letter-spacing="1.2">INPUTS, ONE TOKEN SEQUENCE</text>
+  <g>
+    <rect x="40" y="56" width="300" height="74" rx="12" fill="#f5f6f7"/>
+    <text x="58" y="84" font-size="15" font-weight="600" fill="#1d1e20">1 · Scene text</text>
+    <text x="58" y="110" font-size="13" fill="#4d5056">task objects · workspace · lighting · background</text>
+  </g>
+  <g>
+    <rect x="40" y="146" width="300" height="104" rx="12" fill="#f5f6f7"/>
+    <text x="58" y="174" font-size="15" font-weight="600" fill="#1d1e20">2 · Clean RGB reference</text>
+    <rect x="58" y="188" width="84" height="46" rx="4" fill="#c7b59a"/><rect x="148" y="188" width="84" height="46" rx="4" fill="#b9c7a3"/><rect x="238" y="188" width="84" height="46" rx="4" fill="#a9bdd2"/>
+    <text x="100" y="246" font-size="11" fill="#7a7d83" text-anchor="middle"></text>
+  </g>
+  <g>
+    <rect x="40" y="266" width="300" height="118" rx="12" fill="#f5f6f7"/>
+    <text x="58" y="294" font-size="15" font-weight="600" fill="#1d1e20">3 · Current depth, 3 cameras</text>
+    <rect x="58" y="308" width="84" height="46" rx="4" fill="url(#depth)"/><rect x="148" y="308" width="84" height="46" rx="4" fill="url(#depth)"/><rect x="238" y="308" width="84" height="46" rx="4" fill="url(#depth)"/>
+    <text x="58" y="374" font-size="11.5" fill="#7a7d83">0–1000 mm · near = white · invalid = black</text>
+  </g>
+  <!-- arrows to model -->
+  <path d="M340 93 C 390 93, 390 200, 432 210" fill="none" stroke="#9aa0a8" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M340 198 L 432 214" fill="none" stroke="#9aa0a8" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M340 325 C 390 325, 390 228, 432 220" fill="none" stroke="#9aa0a8" stroke-width="2" marker-end="url(#ar)"/>
+  <!-- model -->
+  <rect x="440" y="120" width="290" height="190" rx="18" fill="#1d1e20"/>
+  <text x="585" y="170" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Fiction v1</text>
+  <text x="585" y="198" font-size="14" fill="#c9ccd2" text-anchor="middle">37.5B UNIS autoregressive model</text>
+  <text x="585" y="220" font-size="14" fill="#c9ccd2" text-anchor="middle">fine-tuned from Xiaomi-Robotics-U0</text>
+  <rect x="490" y="240" width="190" height="34" rx="17" fill="#2a63d6"/>
+  <text x="585" y="262" font-size="13.5" font-weight="600" fill="#fff" text-anchor="middle">FlashAR parallel decoding</text>
+  <!-- output -->
+  <path d="M730 215 L 800 215" fill="none" stroke="#9aa0a8" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="810" y="38" font-size="13" font-weight="600" fill="#7a7d83" letter-spacing="1.2">OUTPUT</text>
+  <rect x="810" y="150" width="200" height="130" rx="12" fill="#e6eefc"/>
+  <text x="828" y="178" font-size="15" font-weight="600" fill="#1d1e20">Clean RGB canvas</text>
+  <rect x="828" y="192" width="52" height="40" rx="4" fill="#c7b59a"/><rect x="884" y="192" width="52" height="40" rx="4" fill="#b9c7a3"/><rect x="940" y="192" width="52" height="40" rx="4" fill="#a9bdd2"/>
+  <text x="828" y="258" font-size="12" fill="#4d5056">960 × 240 · 15 × 60 tokens</text>
+  <path d="M1010 215 L 1060 215" fill="none" stroke="#9aa0a8" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="1066" y="170" width="96" height="90" rx="12" fill="#f5f6f7" stroke="#d5d8dc"/>
+  <text x="1114" y="205" font-size="15" font-weight="600" fill="#1d1e20" text-anchor="middle">π0.5</text>
+  <text x="1114" y="226" font-size="12" fill="#4d5056" text-anchor="middle">frozen</text>
+  <text x="1114" y="244" font-size="12" fill="#4d5056" text-anchor="middle">50 actions</text>
+  <text x="585" y="408" font-size="13" fill="#7a7d83" text-anchor="middle">Called once per policy query. The generator never sees the randomized RGB image.</text>
+</svg>
