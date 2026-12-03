@@ -34,7 +34,6 @@ window.WAP = {
     "r01",
     "r04",
     "r03",
-    "r05",
     "r06",
     "r07"
    ]
@@ -1792,24 +1791,6 @@ window.WAP = {
    "triptych": "assets/cases/r03/triptych.mp4?v=folds2",
    "rollout": null,
    "reference": "assets/cases/r03/reference.jpg"
-  },
-  "r05": {
-   "platform": "real",
-   "policy": "π0.5",
-   "row": "real",
-   "title": "Light green T-shirt",
-   "task": "fold_shirt",
-   "instruction": "Flatten the T-shirt and then fold the T-shirt into a rectangle.",
-   "factor": "Color",
-   "note": "The physical shirt stays light green. In the WAP view, it alternates between green and the yellow reference during the fold.",
-   "raw_success": null,
-   "success": true,
-   "meta": "71 consecutive policy queries · synchronized top and wrist views",
-   "card_video": "assets/cases/r05/card.mp4?v=paired-folds3",
-   "card_poster": "assets/cases/r05/poster.jpg?v=paired-folds3",
-   "triptych": "assets/cases/r05/triptych.mp4?v=paired-folds3",
-   "rollout": "assets/cases/r05/rollout.mp4",
-   "reference": "assets/cases/r05/reference.jpg"
   },
   "r06": {
    "platform": "real",
