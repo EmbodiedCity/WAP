@@ -82,6 +82,7 @@
 
   /* ---------------- case cards, rows and dialog ---------------- */
   function badge(c) {
+    if (c.stage_label) return el("span", { class: "case-badge", text: c.stage_label });
     if (c.success == null) return el("span", { class: "case-badge", text: "closed loop" });
     if (!c.success) return el("span", { class: "case-badge bad", text: "still fails ✗" });
     return el("span", { class: "case-badge ok", text: c.raw_success ? "kept ✓" : c.raw_success === false ? "rescued ✓" : "success ✓" });
@@ -176,7 +177,9 @@
       box.addEventListener("pointermove", (e) => drag && at(e));
       box.addEventListener("pointerup", () => (drag = false));
       box.addEventListener("keydown", (e) => { const v = +box.getAttribute("aria-valuenow"); if (e.key === "ArrowLeft") set(v - 5); if (e.key === "ArrowRight") set(v + 5); });
-      $("#compare-grid").append(el("div", { class: p.layout }, box, el("p", { class: "compare-caption", text: p.caption })));
+      const caption = el("p", { class: "compare-caption", text: p.caption });
+      if (p.replay) caption.append(" · ", el("a", { href: p.replay, text: "Watch the opening sequence" }));
+      $("#compare-grid").append(el("div", { class: p.layout }, box, caption));
     });
   }
 

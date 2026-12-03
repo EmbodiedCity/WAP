@@ -29,13 +29,14 @@ window.WAP = {
   {
    "key": "real",
    "title": "Real robot · cloth folding",
-   "sub": "Successful folds on a real Piper robot with a frozen π0.5 policy",
+   "sub": "Piper arm with a frozen π0.5 · closed-loop runs, each policy query translated",
    "cases": [
     "r01",
     "r04",
     "r03",
     "r05",
-    "r06"
+    "r06",
+    "r07"
    ]
   },
   {
@@ -1764,16 +1765,15 @@ window.WAP = {
    "task": "fold_shirt",
    "instruction": "Flatten the T-shirt and then fold the T-shirt into a rectangle.",
    "factor": "Color",
-   "note": "A white T-shirt with a red tag is folded on a white tabletop.",
+   "note": "The physical T-shirt is white. WAP follows the yellow reference, briefly showing the shirt as white again during the final fold.",
    "raw_success": null,
    "success": true,
-   "meta": "71 consecutive policy queries · top and wrist cameras",
-   "card_video": "assets/cases/r04/card.mp4",
-   "card_poster": "assets/cases/r04/poster.jpg",
-   "triptych": "assets/cases/r04/triptych.mp4",
-   "rollout": null,
-   "reference": null,
-   "camera_replay": true
+   "meta": "71 consecutive policy queries · synchronized top and wrist views",
+   "card_video": "assets/cases/r04/card.mp4?v=paired-folds3",
+   "card_poster": "assets/cases/r04/poster.jpg?v=paired-folds3",
+   "triptych": "assets/cases/r04/triptych.mp4?v=paired-folds3",
+   "rollout": "assets/cases/r04/rollout.mp4",
+   "reference": "assets/cases/r04/reference.jpg"
   },
   "r03": {
    "platform": "real",
@@ -1801,16 +1801,15 @@ window.WAP = {
    "task": "fold_shirt",
    "instruction": "Flatten the T-shirt and then fold the T-shirt into a rectangle.",
    "factor": "Color",
-   "note": "Both grippers fold a light green T-shirt lengthwise, then bring the ends together.",
+   "note": "The physical shirt stays light green. In the WAP view, it alternates between green and the yellow reference during the fold.",
    "raw_success": null,
    "success": true,
-   "meta": "71 consecutive policy queries · top and wrist cameras",
-   "card_video": "assets/cases/r05/card.mp4",
-   "card_poster": "assets/cases/r05/poster.jpg",
-   "triptych": "assets/cases/r05/triptych.mp4",
-   "rollout": null,
-   "reference": null,
-   "camera_replay": true
+   "meta": "71 consecutive policy queries · synchronized top and wrist views",
+   "card_video": "assets/cases/r05/card.mp4?v=paired-folds3",
+   "card_poster": "assets/cases/r05/poster.jpg?v=paired-folds3",
+   "triptych": "assets/cases/r05/triptych.mp4?v=paired-folds3",
+   "rollout": "assets/cases/r05/rollout.mp4",
+   "reference": "assets/cases/r05/reference.jpg"
   },
   "r06": {
    "platform": "real",
@@ -1820,16 +1819,34 @@ window.WAP = {
    "task": "fold_shirt",
    "instruction": "Flatten the T-shirt and then fold the T-shirt into a rectangle.",
    "factor": "Color",
-   "note": "The arms fold a dark green T-shirt and release the finished rectangle.",
+   "note": "The physical shirt stays dark green. WAP usually renders it yellow, with brief returns to green during the final fold.",
    "raw_success": null,
    "success": true,
-   "meta": "69 consecutive policy queries · top and wrist cameras",
-   "card_video": "assets/cases/r06/card.mp4",
-   "card_poster": "assets/cases/r06/poster.jpg",
-   "triptych": "assets/cases/r06/triptych.mp4",
-   "rollout": null,
-   "reference": null,
-   "camera_replay": true
+   "meta": "69 consecutive policy queries · synchronized top and wrist views",
+   "card_video": "assets/cases/r06/card.mp4?v=paired-folds3",
+   "card_poster": "assets/cases/r06/poster.jpg?v=paired-folds3",
+   "triptych": "assets/cases/r06/triptych.mp4?v=paired-folds3",
+   "rollout": "assets/cases/r06/rollout.mp4",
+   "reference": "assets/cases/r06/reference.jpg"
+  },
+  "r07": {
+   "platform": "real",
+   "policy": "π0.5",
+   "row": "real",
+   "title": "Black T-shirt",
+   "task": "fold_shirt",
+   "instruction": "Flatten the T-shirt and then fold the T-shirt into a rectangle.",
+   "factor": "Color",
+   "note": "The grippers bring the long edges together and release the folded strip on the table.",
+   "raw_success": null,
+   "success": null,
+   "meta": "71 consecutive policy queries · synchronized top and wrist views",
+   "card_video": "assets/cases/r07/card.mp4?v=paired-folds3",
+   "card_poster": "assets/cases/r07/poster.jpg?v=paired-folds3",
+   "triptych": "assets/cases/r07/triptych.mp4?v=paired-folds3",
+   "rollout": "assets/cases/r07/rollout.mp4",
+   "reference": "assets/cases/r07/reference.jpg",
+   "stage_label": "Lengthwise fold"
   }
  },
  "compares": [
@@ -1838,6 +1855,13 @@ window.WAP = {
    "after": "assets/compare/0-wap.jpg",
    "caption": "Real robot · near-dark room · top camera",
    "layout": null
+  },
+  {
+   "before": "assets/compare/top-light-off-ood.jpg",
+   "after": "assets/compare/top-light-off-wap.jpg",
+   "replay": "assets/compare/top-light-off.mp4",
+   "layout": null,
+   "caption": "Real robot · ceiling light off · overhead view"
   },
   {
    "before": "assets/compare/1-ood.jpg",
