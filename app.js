@@ -142,6 +142,7 @@
     $("#dlg-ref-box").hidden = !c.reference;
     if (c.reference) $("#dlg-ref").src = c.reference;
     $("#dlg-meta").textContent = c.meta;
+    $("#dlg-view-title").textContent = c.camera_replay ? "Robot cameras · top and both wrists" : "Policy queries";
     const tri = $("#dlg-triptych"), roll = $("#dlg-rollout");
     tri.src = c.triptych; tri.muted = true; tri.play().catch(() => {});
     roll.hidden = $("#dlg-rollout-title").hidden = !c.rollout;

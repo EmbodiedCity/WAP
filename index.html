@@ -11,8 +11,8 @@
 <link rel="preload" href="assets/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="data/site-data.js"></script>
-<script defer src="app.js"></script>
+<script defer src="data/site-data.js?v=folds2"></script>
+<script defer src="app.js?v=folds2"></script>
 </head>
 <body>
 <header>
@@ -139,7 +139,7 @@
 <section class="cases-section" id="demos" aria-label="Demos">
   <div class="section-heading section">
     <h2>See it in the loop.</h2>
-    <p>Closed-loop episodes on a real Piper arm, RoboTwin2.0 and LIBERO-Plus. Hover a card to play it; click for every policy query: the OOD view, the depth input (in simulation) and what WAP hands to the frozen policy.</p>
+    <p>Closed-loop episodes on a real Piper arm, RoboTwin2.0 and LIBERO-Plus. Hover over a card to preview an episode. Open it to see the robot cameras or compare the original observation with the view WAP gives the policy.</p>
   </div>
   <div id="case-rows"></div>
   <div class="section compare-section">
@@ -229,7 +229,7 @@
   <button class="dialog-close" id="dialog-close" aria-label="Close case details">×</button>
   <div class="dialog-body">
     <div class="dialog-media">
-      <span class="mtitle">Every policy query</span>
+      <span class="mtitle" id="dlg-view-title">Policy queries</span>
       <video id="dlg-triptych" muted loop playsinline controls></video>
       <span class="mtitle" id="dlg-rollout-title">Closed-loop rollout (OOD scene)</span>
       <video id="dlg-rollout" muted loop playsinline controls></video>
@@ -252,6 +252,6 @@
   <h2 id="figure-title"></h2>
   <img id="figure-full" alt="">
 </dialog>
-<!-- 89 closed-loop cases, 3 real-robot runs -->
+<!-- 91 closed-loop cases, 5 real-robot runs -->
 </body>
 </html>
