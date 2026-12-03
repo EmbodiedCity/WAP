@@ -1863,6 +1863,12 @@ window.WAP = {
    "layout": null
   },
   {
+   "before": "assets/compare/6-ood.jpg",
+   "after": "assets/compare/6-wap.jpg",
+   "caption": "RoboTwin2.0 · π0.5 · stack two blocks · head camera",
+   "layout": null
+  },
+  {
    "before": "assets/compare/4-ood.jpg",
    "after": "assets/compare/4-wap.jpg",
    "caption": "LIBERO-Plus · Fast-WAM · background shift · agent view",
@@ -1872,6 +1878,12 @@ window.WAP = {
    "before": "assets/compare/5-ood.jpg",
    "after": "assets/compare/5-wap.jpg",
    "caption": "LIBERO-Plus · π0 · sensor noise · agent view",
+   "layout": null
+  },
+  {
+   "before": "assets/compare/7-ood.jpg",
+   "after": "assets/compare/7-wap.jpg",
+   "caption": "LIBERO-Plus · π0 · lighting shift · agent view",
    "layout": null
   }
  ],
