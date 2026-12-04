@@ -7,7 +7,7 @@
 <p align="center"><b>Rewriting Robot Observations for Robust Policy Execution</b></p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.03472"><img src="https://img.shields.io/badge/arXiv-2612.03472-b31b1b" alt="arXiv:2612.03472"></a>
+  <a href="https://arxiv.org/abs/2612.03472v2"><img src="https://img.shields.io/badge/arXiv-2612.03472v2-b31b1b" alt="arXiv:2612.03472v2"></a>
   <a href="https://embodiedcity.github.io/WAP/"><img src="https://img.shields.io/badge/Project-Page-blue" alt="Project page"></a>
   <a href="https://github.com/EmbodiedCity/WAP.code"><img src="https://img.shields.io/badge/Code-GitHub-181717" alt="Code on GitHub"></a>
   <a href="https://huggingface.co/EmbodiedCity/WAP"><img src="https://img.shields.io/badge/Model-Hugging%20Face-ffd21e" alt="Model on Hugging Face"></a>
@@ -48,6 +48,6 @@ The site uses static HTML, CSS and JavaScript. Its figures, videos and evaluatio
   eprint = {2612.03472},
   archivePrefix = {arXiv},
   primaryClass = {cs.AI},
-  url = {https://arxiv.org/abs/2612.03472}
+  url = {https://arxiv.org/abs/2612.03472v2}
 }
 ```
